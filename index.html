@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SnapVote Poll</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background-image:url("homebg.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    color:#000;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 60px;
+    background:transparent;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#000;
+}
+
+.nav-links{
+    display:flex;
+    gap:45px;
+    list-style:none;
+    position:relative;
+}
+
+.nav-links a{
+    text-decoration:none;
+    font-size:28px;
+    font-weight:bold;
+    color:#000;
+
+    background:transparent !important;
+    border:none !important;
+    box-shadow:none !important;
+    outline:none !important;
+
+    padding:5px 0;
+    position:relative;
+}
+
+.arrow{
+    position:absolute;
+    height:10px;
+    width:90px;
+
+    background:linear-gradient(
+        to right,
+        transparent,
+        rgba(0,0,0,.8),
+        #000,
+        rgba(0,0,0,.8),
+        transparent
+    );
+
+    border-radius:20px;
+
+    bottom:-8px;
+    left:0;
+
+    opacity:0;
+    transition:all .35s ease;
+
+    pointer-events:none;
+
+    filter:
+        drop-shadow(0 0 6px rgba(0,0,0,.6))
+        drop-shadow(0 0 14px rgba(0,0,0,.5));
+}
+
+.arrow::after{
+    content:"";
+    position:absolute;
+    right:-12px;
+    top:50%;
+    transform:translateY(-50%);
+
+    border-left:12px solid #000;
+    border-top:6px solid transparent;
+    border-bottom:6px solid transparent;
+}
+
+.arrow.left::after{
+    left:-12px;
+    right:auto;
+
+    border-left:none;
+    border-right:12px solid #000;
+    border-top:6px solid transparent;
+    border-bottom:6px solid transparent;
+}
+
+.hero{
+    min-height:80vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:58px;
+    margin-bottom:20px;
+    color:#0f0d0d;
+}
+
+.hero-content p{
+    font-size:22px;
+    max-width:700px;
+    line-height:1.6;
+    color:#1a1010;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 28px;
+
+    background:#000;
+    color:#f056c2;
+
+    text-decoration:none;
+    border-radius:8px;
+
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .nav-links{
+        gap:25px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero-content h1{
+        font-size:40px;
+    }
+
+    .hero-content p{
+        font-size:18px;
+    }
+}
+.features{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+
+    padding:60px 20px;
+}
+
+.feature-card{
+    width:300px;
+
+    padding:30px;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(8px);
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.15);
+
+    text-align:center;
+
+    transition:.3s ease;
+}
+
+.feature-card:hover{
+    transform:translateY(-6px);
+}
+
+.feature-card h3{
+    font-size:24px;
+    margin-bottom:15px;
+    color:#0f0d0d;
+}
+
+.feature-card p{
+    font-size:18px;
+    line-height:1.6;
+    color:#141010;
+}
+
+@media(max-width:768px){
+
+    .features{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .feature-card{
+        width:90%;
+    }
+}
+/* =========================
+   CAROUSEL
+========================= */
+
+.carousel-wrapper{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+
+    padding:35px 20px;
+}
+
+/* IMAGE ROW */
+.carousel{
+    display:flex;
+    gap:20px;
+
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+
+    scroll-behavior:smooth;
+
+    width:min(1000px,90vw);
+
+    padding:20px;
+
+    cursor:grab;
+
+    scrollbar-width:none;
+}
+
+.carousel::-webkit-scrollbar{
+    display:none;
+}
+
+/* IMAGE CARD */
+.carousel-item{
+    flex:0 0 180px;
+
+    scroll-snap-align:center;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+
+    cursor:pointer;
+
+    position:relative;
+}
+
+/* IMAGE */
+.carousel-item img{
+    width:100%;
+    height:180px;
+
+    object-fit:contain;
+
+    display:block;
+
+    border-radius:20px;
+}
+
+/* hover */
+.carousel-item:hover{
+    transform:scale(1.04);
+}
+
+/* focused */
+.carousel-item.focused{
+    transform:scale(1.18);
+
+    z-index:10;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.25);
+}
+
+/* buttons */
+.nav-btn{
+    width:48px;
+    height:48px;
+
+    border:none;
+    border-radius:50%;
+
+    background:rgba(255,255,255,.25);
+
+    backdrop-filter:blur(8px);
+
+    font-size:24px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    transition:.3s;
+}
+
+.nav-btn:hover{
+    transform:scale(1.08);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .carousel-item{
+        flex:0 0 130px;
+    }
+
+    .carousel-item img{
+        height:130px;
+    }
+
+    .nav-btn{
+        width:40px;
+        height:40px;
+        font-size:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <div class="logo">SnapVote Poll</div>
+
+        <ul class="nav-links" id="navLinks">
+
+            <div class="arrow" id="arrow"></div>
+
+            <li><a href="index.html">Home</a></li>
+            <li><a href="create.html">Create Poll</a></li>
+            <li><a href="about.html">About</a></li>
+
+        </ul>
+    </nav>
+</header>
+<section class="carousel-wrapper">
+
+    <button class="nav-btn prev" aria-label="Previous image">
+        &#8592;
+    </button>
+
+    <div class="carousel" id="carousel">
+    </div>
+
+    <button class="nav-btn next" aria-label="Next image">
+        &#8594;
+    </button>
+
+</section>
+<section class="hero">
+    <div class="hero-content">
+
+        <h1>Vote Together. Decide Faster.</h1>
+
+        <p>
+            SnapVote Poll helps friends make quick and fair group decisions.
+            Create a poll, share the link, and vote instantly.
+        </p>
+
+        <a href="create.html" class="btn">
+            Create Poll
+        </a>
+
+    </div>
+</section>
+<section class="features">
+
+    <div class="feature-card">
+        <h3>⚡ Fast Voting</h3>
+        <p>
+            Vote in seconds using a simple and easy interface.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <h3>📊 Real-Time Results</h3>
+        <p>
+            See live results instantly after votes are submitted.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <h3>🔗 Easy Sharing</h3>
+        <p>
+            Share polls quickly with friends using a simple link.
+        </p>
+    </div>
+
+</section>
+
+<script>
+const links=document.querySelectorAll(".nav-links a");
+const arrow=document.getElementById("arrow");
+const nav=document.getElementById("navLinks");
+
+function moveArrow(link){
+
+    const rect=link.getBoundingClientRect();
+    const navRect=nav.getBoundingClientRect();
+
+    arrow.style.width=`${rect.width+25}px`;
+    arrow.style.left=
+        `${rect.left-navRect.left-12}px`;
+
+    const center=
+        rect.left+rect.width/2;
+
+    const navCenter=
+        navRect.left+navRect.width/2;
+
+    if(center<navCenter){
+        arrow.classList.add("left");
+    }else{
+        arrow.classList.remove("left");
+    }
+
+    arrow.style.opacity="1";
+}
+
+links.forEach(link=>{
+    link.addEventListener("mouseenter",()=>{
+        moveArrow(link);
+    });
+});
+
+nav.addEventListener("mouseleave",()=>{
+    arrow.style.opacity="0";
+});
+/* =========================
+   IMAGE CONFIG
+========================= */
+
+const images = [
+    "./Burgerkinglogo.jpg",
+    "./kfclogo.jpg",
+    "./McDlogo.jpg",
+    "./Nandos.logo.jpg",
+    "./starbuckslogo.jpg"
+];
+
+const carousel =
+    document.getElementById("carousel");
+
+let focused = null;
+
+/* create images */
+images.forEach((src, index) => {
+
+    const item =
+        document.createElement("div");
+
+    item.className = "carousel-item";
+    item.tabIndex = 0;
+
+    const img =
+        document.createElement("img");
+
+    img.src = src;
+    img.alt = `Logo ${index + 1}`;
+
+    item.appendChild(img);
+
+    /* click focus */
+    item.addEventListener("click", (e) => {
+
+        e.stopPropagation();
+
+        document
+            .querySelectorAll(".carousel-item")
+            .forEach(i => {
+                i.classList.remove("focused");
+            });
+
+        item.classList.add("focused");
+
+        focused = item;
+
+        item.scrollIntoView({
+            behavior: "smooth",
+            inline: "center"
+        });
+    });
+
+    /* keyboard */
+    item.addEventListener("keydown", (e) => {
+
+        if (
+            e.key === "Enter" ||
+            e.key === " "
+        ) {
+            item.click();
+        }
+    });
+
+    carousel.appendChild(item);
+});
+
+/* click outside removes focus */
+document.addEventListener("click", () => {
+
+    document
+        .querySelectorAll(".carousel-item")
+        .forEach(i => {
+            i.classList.remove("focused");
+        });
+
+    focused = null;
+});
+
+/* next button */
+const items = () =>
+    document.querySelectorAll(".carousel-item");
+
+function getStep() {
+    return carousel.querySelector(".carousel-item").offsetWidth + 20;
+}
+
+/* NEXT (loop) */
+document.querySelector(".next").addEventListener("click", () => {
+
+    const step = getStep();
+
+    const maxScroll =
+        carousel.scrollWidth - carousel.clientWidth;
+
+    if (carousel.scrollLeft + step >= maxScroll) {
+        carousel.scrollTo({ left: 0, behavior: "smooth" });
+    } else {
+        carousel.scrollBy({ left: step, behavior: "smooth" });
+    }
+});
+
+/* PREVIOUS (loop) */
+document.querySelector(".prev").addEventListener("click", () => {
+
+    const step = getStep();
+
+    if (carousel.scrollLeft - step <= 0) {
+        carousel.scrollTo({
+            left: carousel.scrollWidth,
+            behavior: "smooth"
+        });
+    } else {
+        carousel.scrollBy({ left: -step, behavior: "smooth" });
+    }
+});
+
+/* drag scrolling */
+let isDown = false;
+let startX;
+let scrollLeft;
+
+carousel.addEventListener("mousedown", (e) => {
+    isDown = true;
+    startX = e.pageX;
+    scrollLeft = carousel.scrollLeft;
+});
+
+carousel.addEventListener("mouseleave", () => {
+    isDown = false;
+});
+
+carousel.addEventListener("mouseup", () => {
+    isDown = false;
+});
+
+carousel.addEventListener("mousemove", (e) => {
+
+    if (!isDown) return;
+
+    e.preventDefault();
+
+    const x = e.pageX;
+    const walk = (x - startX) * 1.5;
+
+    carousel.scrollLeft =
+        scrollLeft - walk;
+});
+</script>
+
+</body>
+</html>

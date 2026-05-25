@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapVote Poll</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">SnapVote Poll</div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="create.html">Create Poll</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Vote Together. Decide Faster.</h1>
+
+            <p>
+                SnapVote Poll helps friends make quick and fair group decisions.
+                Create a poll, share the link, and vote instantly without confusion or arguments.
+            </p>
+
+            <a href="create.html" class="btn">Create Poll</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <h3>⚡ Fast Voting</h3>
+            <p>Vote in seconds using a simple and easy interface.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📊 Real-Time Results</h3>
+            <p>See live results instantly after votes are submitted.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🔗 Easy Sharing</h3>
+            <p>Share polls quickly with friends using a simple link.</p>
+        </div>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+const voteOptions = document.querySelectorAll('.vote-option');
+
+voteOptions.forEach(option => {
+    option.addEventListener('click', () => {
+
+        voteOptions.forEach(item => {
+            item.classList.remove('active');
+        });
+
+        option.classList.add('active');
+    });
+});
